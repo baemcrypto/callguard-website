@@ -2,3 +2,40 @@
 
 /* Illustrated install guide */
 .guide-visuals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin:20px 0 4px;align-items:start}.guide-figure{margin:0;min-width:0;max-width:410px}.guide-figure a{display:block;border-radius:16px;overflow:hidden;background:#eaf3ef;border:1px solid #ffffff40}.guide-figure img{display:block;width:100%;height:auto}.guide-figure figcaption{font-size:13px;line-height:1.5;color:var(--muted);padding:8px 2px}.guide-figure a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}@media(max-width:600px){.guide-visuals{grid-template-columns:1fr}.guide-figure{max-width:100%}}
+
+/* BEGIN CALLGUARD GUIDE MOBILE FIX */
+/* This stylesheet is loaded only on panduan.html. */
+html { width: 100%; max-width: 100%; overflow-x: hidden; }
+body { width: 100%; min-width: 0; max-width: 100%; margin: 0; overflow-x: clip; }
+.guide.wrap { width: calc(100% - 32px); max-width: 960px; min-width: 0; margin-inline: auto; }
+.guide section, .guide article, .guide .card, .guide .step > div,
+.guide .guide-hero, .guide .guide-note, .guide .guide-faq,
+.guide .guide-visuals, .guide figure, .guide figure a {
+  min-width: 0; max-width: 100%; box-sizing: border-box;
+}
+.guide .guide-steps, .guide .guide-faq { grid-template-columns: minmax(0,1fr); width: 100%; }
+.guide .step { width: 100%; grid-template-columns: 46px minmax(0,1fr); }
+.guide .guide-visuals { width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.guide .guide-figure { width: 100%; max-width: 410px; margin: 0 auto; }
+.guide .guide-figure a { width: 100%; overflow: hidden; }
+.guide .guide-figure img { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; object-fit: contain; }
+.guide p, .guide li, .guide h1, .guide h2, .guide figcaption, .guide summary { overflow-wrap: anywhere; }
+.guide .actions { min-width: 0; max-width: 100%; }
+.guide .actions .btn { min-width: 0; max-width: 100%; white-space: normal; text-align: center; }
+@media (max-width: 750px) {
+  header { width: 100%; max-width: 100%; }
+  header nav.wrap { width: calc(100% - 32px); min-width: 0; max-width: 100%; }
+  header .navlinks { min-width: 0; max-width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px 14px; }
+  .guide .guide-hero { padding: 32px 0 24px; }
+  .guide .guide-hero h1 { font-size: clamp(30px,8vw,45px); }
+  .guide .step { grid-template-columns: minmax(0,1fr); padding: 16px; gap: 12px; }
+  .guide .guide-visuals { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .guide .guide-figure { max-width: 410px; }
+  .guide .actions .btn { flex: 1 1 100%; }
+  .guide .guide-note { padding: 12px; }
+}
+@media (max-width: 360px) {
+  .guide.wrap, header nav.wrap { width: calc(100% - 24px); }
+  .guide .step, .guide .guide-faq .card { padding: 12px; }
+}
+/* END CALLGUARD GUIDE MOBILE FIX */
