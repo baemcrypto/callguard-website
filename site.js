@@ -1,3 +1,3 @@
-// The download becomes available only when the developer publishes the APK
-// under this exact filename alongside index.html. No remote tracking.
-(async()=>{if(location.protocol==='file:')return;try{const response=await fetch('CallGuard-MY.apk',{method:'HEAD',cache:'no-store'});const type=response.headers.get('content-type')||'';if(response.ok&&!type.includes('text/html')){const link=document.getElementById('apk-link');link.href='CallGuard-MY.apk';link.download='CallGuard-MY.apk';link.textContent='↓ Muat turun APK';document.getElementById('apk-note').textContent='Muat turun terus dari laman pembangun.';}}catch{/* Keep contact fallback. */}})();
+// Official download link is set in HTML; no tracking script or user identifiers.
+// Fetch only public release metadata to display the current version.
+(async()=>{try{const res=await fetch('https://api.github.com/repos/baemcrypto/callguard-website/releases/latest');if(!res.ok)return;const r=await res.json();const m=/^v?(\d+(?:\.\d+){1,3})$/.exec(r.tag_name||'');if(!m||r.draft||r.prerelease||!r.assets?.some(a=>a.name==='CallGuard-MY.apk'))return;document.querySelectorAll('.eyebrow,#download h3').forEach(el=>{el.textContent=el.textContent.replace(/((?:Versi(?: Android)?|CallGuard MY) )\d+\.\d+(?:\.\d+)?/g,(_,prefix)=>prefix+m[1]);});}catch{}})();
