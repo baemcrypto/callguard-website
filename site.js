@@ -1,0 +1,3 @@
+// The download becomes available only when the developer publishes the APK
+// under this exact filename alongside index.html. No remote tracking.
+(async()=>{if(location.protocol==='file:')return;try{const response=await fetch('CallGuard-MY.apk',{method:'HEAD',cache:'no-store'});const type=response.headers.get('content-type')||'';if(response.ok&&!type.includes('text/html')){const link=document.getElementById('apk-link');link.href='CallGuard-MY.apk';link.download='CallGuard-MY.apk';link.textContent='↓ Muat turun APK';document.getElementById('apk-note').textContent='Muat turun terus dari laman pembangun.';}}catch{/* Keep contact fallback. */}})();
